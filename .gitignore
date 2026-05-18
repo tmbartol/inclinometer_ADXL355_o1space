@@ -1,0 +1,24 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local dev notes — contains WiFi creds, board-specific pin assignments,
+# and other things that should not be public. Keep this entry.
+CLAUDE.md
+
+# WiFi credentials and runtime secrets that get pushed to the device.
+# A redacted template lives at firmware/secrets.py.example.
+firmware/secrets.py
+
+# Captured data / calibration outputs
+*.log
+calibration.json

@@ -1,0 +1,22 @@
+[project]
+# Host-side ("workstation") tooling only — this pyproject is NOT for the
+# firmware that ships to the ESP32. MicroPython on the device runs without
+# pip/uv; firmware/*.py and lib/*.py are copied directly to flash via mpremote.
+name = "inclinometer_adxl355_o1space-host"
+version = "0.1.0"
+description = "Host tooling for the ESP32-C3 / ADXL355 inclinometer (deploy, monitor)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mpremote>=1.24",
+    "ruff>=0.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# MicroPython is missing some CPython stdlib; don't lint firmware/ as CPython.
+extend-exclude = ["firmware", "lib"]
